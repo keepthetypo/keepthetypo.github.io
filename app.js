@@ -1,7 +1,7 @@
-import {bindJourney} from './journey.js?v=32'
-import {createScene} from './scene.js?v=32'
-import {createAudio} from './audio.js?v=32'
-import {connectDiscord} from './discord.js?v=32'
+import {bindJourney} from './journey.js?v=33'
+import {createScene} from './scene.js?v=33'
+import {createAudio} from './audio.js?v=33'
+import {connectDiscord} from './discord.js?v=33'
 
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
 const root=document.documentElement, drawer=$('#drawer'), frames=all('.frame')
@@ -37,13 +37,12 @@ const state={position:0,route:0,passage:0,unseal:0,turn:0,studio:0,held:false,pu
 let light=get('theme')==='light'
 let panel='links',closing=false
 const accounts=[
-  ['Telegram','@daen141kk','https://t.me/daen141kk'],
-  ['GitHub','daen141k','https://github.com/daen141k'],
+  ['Telegram','@keepthetypo','https://t.me/keepthetypo'],
+  ['GitHub','keepthetypo','https://github.com/keepthetypo'],
   ['Steam','daen141kk','https://steamcommunity.com/id/daen141kk'],
-  ['Discord','daen141kk','https://discord.com/users/925441374000660490'],
-  ['Lostik','daen141kk','https://lostik.net/u/daen141kk'],
+  ['Discord','keepthetypo','https://discord.com/users/925441374000660490'],
+  ['Telegram','@bogcazino','https://t.me/bogcazino'],
   ['FunPay','8174060','https://funpay.com/users/8174060/'],
-  ['guns.lol','daen141kk','https://guns.lol/daen141kk'],
 ]
 const projectLink=$('.launch').href
 const passes=[...accounts,['ПОЛЕ','/pole',projectLink]].map(([name,handle,url])=>{
@@ -172,7 +171,7 @@ for(const [name,id,url] of accounts){
   line.innerHTML='<a target="_blank" rel="noopener"><i></i><div><b></b><small></small></div><i class="icon up-right"></i></a><button><i class="icon copy"></i></button>'
   const a=line.querySelector('a'),copy=line.querySelector('button')
   a.href=url
-  if(['FunPay','guns.lol','Lostik'].includes(name))a.firstChild.textContent=({FunPay:'FP','guns.lol':'G',Lostik:'L'})[name]
+  if(name==='FunPay')a.firstChild.textContent='FP'
   else a.firstChild.className='icon '+name.toLowerCase()
   a.querySelector('b').textContent=name
   a.querySelector('small').textContent=id
@@ -218,7 +217,7 @@ function fullState(){
 function language(){
   root.lang=english?'en':'ru'
   $('#announce').textContent=t(['profile','social','projects','wip'][state.scene])
-  document.title='daen141kk'
+  document.title='keepthetypo'
   $('.language').setAttribute('aria-label',english?'Переключить на русский':'Switch to English')
   all('[data-i]').forEach(el=>{
     el.textContent=t(el.dataset.i)

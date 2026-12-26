@@ -1,5 +1,5 @@
 import * as T from './assets/three.js'
-import {outlines} from './outlines.js?v=32'
+import {outlines} from './outlines.js?v=33'
 
 // One set of actual bevelled outlines. The HTML heading stays in the flow
 // for text layout, screen readers and browsers without a WebGL context.
@@ -80,7 +80,7 @@ export function makeWordmark(scene,uniforms){
     logo.position.y+=2
     logo.position.z+=Math.cos(yaw)*21.45
     const scale=span*depth/h
-    logo.scale.set(rect.width*scale/size.x,rect.height*.747*scale/size.y,scale*rect.height/105)
+    logo.scale.set(rect.width*scale/size.x,rect.height*.90*scale/size.y,scale*rect.height/105)
     paper.value=portrait?1:0
   }
   new ResizeObserver(place).observe(name)

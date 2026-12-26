@@ -25,8 +25,8 @@ export function connectDiscord(t){
     const user=data?.discord_user
     document.body.dataset.status=user?status:'unknown'
     $('#status').textContent=user?'Discord / '+t(status):'Discord'
-    $('#nick').textContent='daen141kk'
-    $('#handle').textContent='@'+(user?.username||'daen141kk')
+    $('#nick').textContent='keepthetypo'
+    $('#handle').textContent='@'+(user?.username||'keepthetypo')
     const avatar=$('#avatar')
     avatar.hidden=!user?.avatar
     if(user?.avatar){

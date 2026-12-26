@@ -3,7 +3,7 @@ import * as T from './assets/three.js'
 // The front is printed once. Red encodes the raised mark, green the
 // lettering and blue the fine rules. All the light moves in object space.
 const ratio=.71
-const identifiers={Lostik:'L',FunPay:'FP','guns.lol':'G'}
+const identifiers={FunPay:'FP'}
 async function print(link,index,total){
   const name=link.firstChild.textContent,handle=link.children[1].textContent
   const page=document.createElement('canvas')
